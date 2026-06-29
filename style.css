@@ -1,0 +1,17 @@
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: white;
+}
+
+
+footer {
+    text-align: center;
+    padding: 10px;
+    color: white;
+}
+
+.hero-card {
+    border: none;
+    border-radius: 20px;
+    padding: 3rem;
+}
