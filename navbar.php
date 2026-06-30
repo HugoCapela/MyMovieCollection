@@ -20,6 +20,13 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php?p=movies">
+                        <i class="bi bi-film"></i>
+                        Filmes
+                    </a>
+                </li>
+
             </ul>
 
             <ul class="navbar-nav ms-md-auto gap-2">
