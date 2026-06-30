@@ -1,7 +1,8 @@
 <?php
     include_once('db/config.php');
     include_once('db/auth.php');
-?><!DOCTYPE html>
+?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -24,7 +25,11 @@
 
     <?php
 
-        $default = 'intro.php';
+        if(isAdmin()) {
+            $default = 'admin/admin_intro.php';
+        } else {
+            $default = 'intro.php';
+        }
 
         if (isset($_GET['p']) && trim($_GET['p']) != '') {
 
