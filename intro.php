@@ -18,9 +18,9 @@
 
                     <?php if (isLoggedIn()): ?>
 
-                        <a href="index.php?p=my_collection" class="btn btn-light btn-lg mx-2 mb-3">
+                        <a href="index.php?p=movies" class="btn btn-light btn-lg mx-2 mb-3">
                             <i class="bi bi-film"></i>
-                            Minha Coleção
+                            Filmes
                         </a>
 
                     <?php else: ?>
