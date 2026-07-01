@@ -24,6 +24,7 @@
     }
 
     $offset = ($currentPage - 1) * $moviesPerPage;
+    $movies = null;
 
     if ($totalMovies) {
         $pageMoviesQuery = "SELECT * FROM movies ORDER BY title LIMIT :offset, :moviesPerPage";
@@ -42,17 +43,27 @@
 
     <?php include("pagination_nav.php"); ?>
 
-    <div class="row g-4 mb-4">
+    <?php if (!$movies): ?>
 
-        <?php foreach ($movies as $movie): ?>
-
-            <div class="col-12 col-lg-6 d-flex">
-                <?php include 'movie_card.php'; ?>
+        <div class="card mb-3">
+            <div class="card-body p-0">
+                <div class="p-4 text-center">
+                    <p class="mb-0">Não foram encontrados filmes na base de dados.</p>
+                </div>
             </div>
+        </div>
 
-        <?php endforeach; ?>
+    <?php else: ?>
 
-    </div>
+        <div class="row g-4 mb-4">
+            <?php foreach ($movies as $movie): ?>
+                <div class="col-12 col-lg-6 d-flex">
+                    <?php include 'movie_card.php'; ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+    <?php endif; ?>
 
     <?php include("pagination_nav.php"); ?>
 

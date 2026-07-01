@@ -1,40 +1,51 @@
 <?php
 
-function delete($conn) {
+$error = null;
+
+function deleteData($conn) {
     /*
     |--------------------------------------------------------------------------
     | ELIMINAR DADOS DA TABELA MOVIES
     |--------------------------------------------------------------------------
     */
-    $conn->beginTransaction();
     try {
         $deleteQuery = "DELETE FROM movies";
         $conn->exec($deleteQuery);
-        
-        $dropQuery = "DROP TABLE movies";
-        $conn->exec($dropQuery);
     } catch (PDOException $e) {
-        die($e->getMessage());
+        return $error = "Erro a eliminar dados";
     }
 }
 
-function create($conn) {
+function deleteTable($conn) {
+    /*
+    |--------------------------------------------------------------------------
+    | ELIMINAR TABELA MOVIES
+    |--------------------------------------------------------------------------
+    */
+    try {
+        $dropQuery = "DROP TABLE movies";
+        $conn->exec($dropQuery);
+    } catch (PDOException $e) {
+        return $error = "Erro a eliminar";
+    }
+}
+
+function createTable($conn) {
     /*
     |--------------------------------------------------------------------------
     | CRIAR TABELA MOVIES
     |--------------------------------------------------------------------------
     */
-    $conn->beginTransaction();
     try {
         $file = __DIR__ . '/../db/tabela_movies.sql';
         $sql = file_get_contents($file);
         $conn->exec($sql);
     } catch (PDOException $e) {
-        die($e->getMessage());
+        return $error = "Erro a criar";
     }
 }
 
-function insert($conn) {
+function insertData($conn) {
     /*
     |--------------------------------------------------------------------------
     | INSERIR DADOS NA TABELA MOVIES
@@ -72,7 +83,7 @@ function insert($conn) {
         if ($conn->inTransaction()) {
             $conn->rollBack();
         }
-        die($e->getMessage());
+        return $error = "Erro a inserir dados";
     }
 }
 ?>

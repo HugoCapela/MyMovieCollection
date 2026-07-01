@@ -1,34 +1,6 @@
-<?php 
-    
-    requireAdmin();
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        
-        require("data/data_functions.php");
-        $action = $_POST['action'] ?? '';
-
-        switch ($action) {
-            case 'delete':
-                delete($conn);
-                break;
-            case 'create':
-                create($conn);
-                break;
-            case 'insert':
-                insert($conn);
-                break;
-            default:
-                die("Invalid action.");
-        }
-        header("location: index.php");
-        exit;
-    }
-
-?>
-
 <div class="container py-5">
 
-    <div class="hero-card text-white mb-5 bg-secondary">
+    <div class="hero-card text-dark mb-5 bg-warning">
 
         <div class="row align-items-center">
 
@@ -46,23 +18,10 @@
 
                     <?php if (isLoggedIn()): ?>
 
-                        <form method="post">
-
-                            <input type="hidden" name="p" value="admin_intro">
-
-                            <button class="btn btn-light btn-lg mx-2 mb-3" name="action" value="delete">
-                                Eliminar tabela de filmes
-                            </button>
-
-                            <button class="btn btn-light btn-lg mx-2 mb-3" name="action" value="create">
-                                Criar tabela de filmes
-                            </button>
-
-                            <button class="btn btn-light btn-lg mx-2 mb-3" name="action" value="insert">
-                                Inserir dados de filmes
-                            </button>
-
-                        </form>
+                        <a href="index.php?p=admin/management_db" class="btn btn-light btn-lg mx-2 mb-3">
+                            <i class="bi bi-gear-fill"></i>
+                            Gestão DB
+                        </a>
 
                     <?php else: ?>
                         <div class="d-md-none d-flex flex-column flex-md-row">
