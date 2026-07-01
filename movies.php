@@ -1,16 +1,22 @@
 <?php
-    /*
-    |--------------------------------------------------------------------------
-    | CALCULAR NÚMERO DE FILMES TOTAIS E OS ÍNDICES DAS PÁGINAS
-    |--------------------------------------------------------------------------
-    */
+
+$movies = null;
+$error = null;
+$empty = null;
+
+/*
+|--------------------------------------------------------------------------
+| CALCULAR NÚMERO DE FILMES TOTAIS E OS ÍNDICES DAS PÁGINAS
+|--------------------------------------------------------------------------
+*/
+try {
     $moviesQuery = "SELECT COUNT(*) FROM movies";
     $moviesStmt = $conn->query($moviesQuery);
     $totalMovies = $moviesStmt->fetch(PDO::FETCH_COLUMN);
 
     $moviesPerPage = 10;
     $totalPages = ceil($totalMovies / $moviesPerPage);
-    $currentPage = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+    $currentPage = isset($_GET['page']) ? (int) $_GET['page'] : 1;
     // Verificar se a página passada no URL é válida
     $currentPage = max(1, min($currentPage, $totalPages));
 
@@ -24,7 +30,6 @@
     }
 
     $offset = ($currentPage - 1) * $moviesPerPage;
-    $movies = null;
 
     if ($totalMovies) {
         $pageMoviesQuery = "SELECT * FROM movies ORDER BY title LIMIT :offset, :moviesPerPage";
@@ -37,34 +42,49 @@
     } else {
         $totalPages = 1;
     }
+
+    if (!$movies) {
+        $empty = "Não foram encontrados filmes na base de dados.";
+    }
+
+} catch (PDOException $e) {
+    $error = "ERRO : Tabela movies não encontrada.";
+}
 ?>
 
 <div class="container py-5">
 
-    <?php include("pagination_nav.php"); ?>
-
-    <?php if (!$movies): ?>
-
-        <div class="card mb-3">
-            <div class="card-body p-0">
-                <div class="p-4 text-center">
-                    <p class="mb-0">Não foram encontrados filmes na base de dados.</p>
-                </div>
-            </div>
+    <?php if ($error): ?>
+        <div class="alert alert-danger text-center">
+            <?= $error; ?>
         </div>
-
     <?php else: ?>
 
-        <div class="row g-4 mb-4">
-            <?php foreach ($movies as $movie): ?>
-                <div class="col-12 col-lg-6 d-flex">
-                    <?php include 'movie_card.php'; ?>
+        <?php include("pagination_nav.php"); ?>
+
+        <?php if (!$movies): ?>
+
+            <div class="card mb-3">
+                <div class="card-body p-0">
+                    <div class="p-4 text-center">
+                        <p class="mb-0"><?= $empty ?></p>
+                    </div>
                 </div>
-            <?php endforeach; ?>
-        </div>
+            </div>
+
+        <?php else: ?>
+
+            <div class="row g-4 mb-4">
+                <?php foreach ($movies as $movie): ?>
+                    <div class="col-12 col-lg-6 d-flex">
+                        <?php include 'movie_card.php'; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
+        <?php endif; ?>
+
+        <?php include("pagination_nav.php"); ?>
 
     <?php endif; ?>
-
-    <?php include("pagination_nav.php"); ?>
-
 </div>
