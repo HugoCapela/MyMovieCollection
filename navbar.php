@@ -20,6 +20,15 @@
                     </a>
                 </li>
 
+                <?php if (isLoggedIn() && isAdmin()): ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.php?p=admin/management_db">
+                            <i class="bi bi-gear-fill"></i>
+                            Gestão DB
+                        </a>
+                    </li>
+                <?php endif; ?>
+                
                 <li class="nav-item">
                     <a class="nav-link" href="index.php?p=movies">
                         <i class="bi bi-film"></i>
