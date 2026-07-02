@@ -1,3 +1,5 @@
+<?php requireAdmin(); ?>
+
 <div class="container py-5">
 
     <div class="hero-card text-dark mb-5 bg-warning">
