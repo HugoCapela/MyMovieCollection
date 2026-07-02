@@ -143,6 +143,27 @@
 
                         <div class="row">
 
+                                <div class="col-md-3">
+                                    <a href="index.php?p=admin/list_users" class="btn btn-info btn-md text-white mx-2 mb-2">
+                                        <i class="bi bi-person-fill"></i>
+                                        Lista Utilizadores
+                                    </a>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <a href="index.php?p=admin/list_admins" class="btn btn-info btn-md text-white mx-2 mb-2">
+                                        <i class="bi bi-person-fill-lock"></i>
+                                        Lista Admins
+                                    </a>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <button type="button" class="btn btn-primary btn-md mb-2 create-user">
+                                        <i class="bi bi-person-fill-add"></i>
+                                        Criar Utilizador
+                                    </button>
+                                </div>
+
                         </div>
 
                     </div>
