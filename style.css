@@ -3,7 +3,6 @@ body {
     color: white;
 }
 
-
 footer {
     text-align: center;
     padding: 10px;
@@ -14,4 +13,9 @@ footer {
     border: none;
     border-radius: 20px;
     padding: 3rem;
+}
+
+.small-column {
+    width: 1%;
+    white-space: nowrap;
 }
