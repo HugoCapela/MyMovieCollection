@@ -35,7 +35,7 @@
 
                             <button class="btn btn-success" disabled>
                                 <i class="bi bi-check-lg"></i>
-                                Added
+                                Adicionado
                             </button>
 
                         <?php else: ?>
