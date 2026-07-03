@@ -5,7 +5,7 @@
             <tr>
                 <th scope="col" class="text-start small-column">ID</th>
                 <th scope="col">Username</th>
-                <th scope="col" class="text-center border-right small-column">Ações</th>
+                <th scope="col" class="text-center small-column">Ações</th>
             </tr>
         </thead>
         <tbody>
