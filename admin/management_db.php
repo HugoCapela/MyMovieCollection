@@ -171,12 +171,39 @@
 
                 <div class="card mb-4">
                     <div class="card-header text-center">
-                        <h5>Tabela</h5>
+                        <h5>Tabela <i>users_movies</i> <i class="bi bi-collection-fill"></i></h5>
                     </div>
 
                     <div class="card-body text-center">
 
                         <div class="row">
+
+                            <div class="col-md-3">
+                                <button type="button" class="btn btn-primary btn-md mb-2 sql-script"
+                                data-script="tabela_users_movies" data-title="Criar Tabela"
+                                data-message="Tem a certeza que pretende criar esta tabela?">
+                                    <i class="bi bi-database-fill-add"></i>
+                                    Criar Tabela
+                                </button>
+                            </div>
+
+                            <div class="col-md-3">
+                                <button type="button" class="btn btn-danger btn-md mb-2 sql-script"
+                                data-script="delete_data_users_movies" data-title="Eliminar Dados"
+                                data-message="Tem a certeza que pretende eliminar os dados desta tabela?">
+                                    <i class="bi bi-database-fill-dash"></i>
+                                    Eliminar Dados
+                                </button>
+                            </div>
+                            
+                            <div class="col-md-3">
+                                <button type="button" class="btn btn-danger btn-md mb-2 sql-script"
+                                data-script="drop_users_movies" data-title="Eliminar Tabela"
+                                data-message="Tem a certeza que pretende eliminar esta tabela?">
+                                    <i class="bi bi-database-fill-x"></i>
+                                    Eliminar Tabela
+                                </button>
+                            </div>
 
                         </div>
 
