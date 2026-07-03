@@ -101,6 +101,25 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
     });
+
+    document.querySelectorAll(".sql-script").forEach(button => {
+        button.addEventListener("click", () => {
+            showSqlModal(
+                button.dataset.script,
+                button.dataset.title,
+                button.dataset.message
+            );
+        });
+    });
+
+    document.querySelectorAll(".remove").forEach(button => {
+        button.addEventListener("click", () => {
+            showRemoveModal(
+                button.dataset.id,
+                button.dataset.movie
+            );
+        });
+    });
 });
 
 /*
@@ -152,7 +171,7 @@ function showCreateUserModal() {
                         bootstrap.Modal.getInstance(modal).hide();
                         location.reload();
                     } catch (e) {
-                        errorBox.textContent = "Server error. Try again.";
+                        errorBox.textContent = "! ERRO ! Tente outra vez.";
                         errorBox.classList.remove("d-none");
                     }
                 }
@@ -214,7 +233,7 @@ function showEditUserModal(id, username) {
                         bootstrap.Modal.getInstance(modal).hide();
                         location.reload();
                     } catch (e) {
-                        errorBox.textContent = "Server error. Try again.";
+                        errorBox.textContent = "! ERRO ! Tente outra vez.";
                         errorBox.classList.remove("d-none");
                     }
                 }
@@ -268,7 +287,7 @@ function showPromoteUserModal(id, username) {
                         bootstrap.Modal.getInstance(modal).hide();
                         location.reload();
                     } catch (e) {
-                        errorBox.textContent = "Server error. Try again.";
+                        errorBox.textContent = "! ERRO ! Tente outra vez.";
                         errorBox.classList.remove("d-none");
                     }
                 }
@@ -322,7 +341,7 @@ function showUnpromoteUserModal(id, username) {
                         bootstrap.Modal.getInstance(modal).hide();
                         location.reload();
                     } catch (e) {
-                        errorBox.textContent = "Server error. Try again.";
+                        errorBox.textContent = "! ERRO ! Tente outra vez.";
                         errorBox.classList.remove("d-none");
                     }
                 }
@@ -376,7 +395,123 @@ function showDeleteUserModal(id, username) {
                         bootstrap.Modal.getInstance(modal).hide();
                         location.reload();
                     } catch (e) {
-                        errorBox.textContent = "Server error. Try again.";
+                        errorBox.textContent = "! ERRO ! Tente outra vez.";
+                        errorBox.classList.remove("d-none");
+                    }
+                }
+            }
+        ]
+    });
+}
+
+/*
+    Função para mostrar Modal -> SQL
+*/
+async function showSqlModal(script, title, message) {
+
+    const response = await fetch(`admin/get_sql.php?script=${encodeURIComponent(script)}`);
+
+    const sql = await response.text();
+
+    const modal = showModal({
+        title: title,
+        body: `
+            <form method="POST">
+                <input type="hidden" name="script" value="${script}">
+
+                <pre class="bg-light border rounded p-3" style="max-height:300px;overflow:auto;">${sql}</pre>
+
+                <p class="mt-3">${message}</p>
+
+                <div class="alert alert-danger d-none"></div>
+            </form>
+        `,
+        buttons: [
+            {
+                text: "Cancelar",
+                className: "btn btn-secondary",
+                dismiss: true
+            },
+            {
+                text: "Executar",
+                className: "btn btn-primary",
+                onClick: async () => {
+
+                    const form = modal.querySelector("form");
+                    const errorBox = modal.querySelector(".alert");
+                    const formData = new FormData(form);
+
+                    try {
+                        const res = await fetch("admin/execute_sql.php", {
+                            method: "POST",
+                            body: formData
+                        });
+                        const data = await res.json();
+
+                        if (!data.success) {
+                            errorBox.textContent = data.message;
+                            errorBox.classList.remove("d-none");
+                            return;
+                        }
+
+                        bootstrap.Modal.getInstance(modal).hide();
+                        location.reload();
+                    } catch (e) {
+                        errorBox.textContent = "! ERRO ! Tente outra vez.";
+                        errorBox.classList.remove("d-none");
+                    }
+                }
+            }
+        ]
+    });
+}
+
+/*
+    Função para mostrar Modal -> Remove Button
+*/
+function showRemoveModal(id, movie) {
+
+    const modal = showModal({
+        title: "Remover filme",
+        body: `
+            <form method="POST">
+                <input type="hidden" name="id" value="${id}">
+                <p>Tem a certeza que quer <span class="text-danger">remover</span> o filme <strong>${movie}</strong> da sua coleção?</p>
+                <div class="alert alert-danger d-none"></div>
+            </form>
+        `,
+        buttons: [
+            {
+                text: "Cancelar",
+                className: "btn btn-secondary",
+                dismiss: true
+            },
+            {
+                text: "REMOVER",
+                className: "btn btn-danger",
+                onClick: async () => {
+
+                    const form = modal.querySelector("form");
+                    const errorBox = modal.querySelector(".alert");
+                    const formData = new FormData(form);
+
+                    try {
+                        const res = await fetch("remove_from_collection.php", {
+                            method: "POST",
+                            body: formData
+                        });
+                        const data = await res.json();
+
+                        if (!data.success) {
+                            errorBox.textContent = data.message;
+                            errorBox.classList.remove("d-none");
+                            return;
+                        }
+
+                        bootstrap.Modal.getInstance(modal).hide();
+                        location.reload();
+                    } catch (e) {
+                        errorBox.textContent = "! ERRO ! Tente outra vez.";
                         errorBox.classList.remove("d-none");
                     }
                 }

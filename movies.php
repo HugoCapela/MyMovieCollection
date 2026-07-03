@@ -3,6 +3,17 @@
 $movies = null;
 $error = null;
 $empty = null;
+$userMovies = [];
+
+if (isLoggedIn()) {
+    $userCollectionQuery = "SELECT id_movie FROM users_movies WHERE id_user = :id_user";
+    $userCollectionStmt = $conn->prepare($userCollectionQuery);
+    $userCollectionStmt->execute([
+        'id_user' => getUserId()
+    ]);
+
+    $userMovies = array_flip($userCollectionStmt->fetchAll(PDO::FETCH_COLUMN));
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -76,6 +87,9 @@ try {
 
             <div class="row g-4 mb-4">
                 <?php foreach ($movies as $movie): ?>
+
+                    <?php $isAdded = isset($userMovies[$movie['id_movie']]); ?>
+
                     <div class="col-12 col-lg-6 d-flex">
                         <?php include 'movie_card.php'; ?>
                     </div>

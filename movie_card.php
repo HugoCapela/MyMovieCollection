@@ -27,6 +27,31 @@
                         <?= htmlspecialchars($movie['release_date']) ?>
                     </small>
                 </p>
+                <?php if(isLoggedIn()): ?>
+                    
+                    <div class="mt-auto text-center text-md-end">
+
+                        <?php if ($isAdded): ?>
+
+                            <button class="btn btn-success" disabled>
+                                <i class="bi bi-check-lg"></i>
+                                Adicionado
+                            </button>
+
+                        <?php else: ?>
+                            <form action="add_to_collection.php" method="POST">
+                                <input type="hidden" name="id_movie" value="<?= $movie['id_movie'] ?>">
+                                <input type="hidden" name="redirect" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-plus-circle-fill"></i>
+                                    Adicionar à coleção
+                                </button>
+                            </form>
+
+                        <?php endif; ?>
+                    
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
     </div>

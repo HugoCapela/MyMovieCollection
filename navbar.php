@@ -35,6 +35,13 @@
                         Filmes
                     </a>
                 </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php?p=my_collection">
+                        <i class="bi bi-collection-fill"></i>
+                        Minha Coleção
+                    </a>
+                </li>
 
             </ul>
 
