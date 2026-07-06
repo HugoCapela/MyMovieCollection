@@ -9,7 +9,7 @@
         
         /*
         |--------------------------------------------------------------------------
-        | VALIDATION
+        | Validação dos campos
         |--------------------------------------------------------------------------
         */
         if (empty($username)) {
@@ -21,14 +21,10 @@
 
         /*
         |--------------------------------------------------------------------------
-        | CHECK EXISTING USER
+        | Verificar se username já existe
         |--------------------------------------------------------------------------
         */
-        $checkQuery = "
-        SELECT id_user
-        FROM users
-        WHERE username = :username
-        ";
+        $checkQuery = "SELECT id_user FROM users WHERE username = :username";
 
         $checkStmt = $conn->prepare($checkQuery);
         $checkStmt->execute([
@@ -36,12 +32,12 @@
         ]);
 
         if ($checkStmt->fetch()) {
-            $errors[] = 'User already exists';
+            $errors[] = 'Username já existe';
         }
 
         /*
         |--------------------------------------------------------------------------
-        | CREATE USER
+        | Criar utilizador
         |--------------------------------------------------------------------------
         */
         if (empty($errors)) {
@@ -53,16 +49,8 @@
 
             $conn->beginTransaction();
             try {
-                $insertQuery = "
-                INSERT INTO users (
-                    username,
-                    password_hash
-                )
-                VALUES (
-                    :username,
-                    :password_hash
-                )
-                ";
+                $insertQuery = "INSERT INTO users (username, password_hash) 
+                                VALUES (:username, :password_hash)";
                 
                 $insertStmt = $conn->prepare($insertQuery);
                 $insertStmt->execute([
@@ -84,12 +72,12 @@
 
 <div class="container py-5" style="max-width: 500px;">
 
-    <div class="card fixture-card">
+    <div class="card">
 
         <div class="card-body p-4">
 
             <h2 class="mb-4">
-                <i class="bi bi-person-plus-fill text-success"></i>
+                <i class="bi bi-person-plus-fill text-primary"></i>
                 Registar
             </h2>
             

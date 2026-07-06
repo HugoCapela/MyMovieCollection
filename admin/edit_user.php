@@ -41,6 +41,11 @@ if ($usernameStmt->fetch()) {
     exit;
 }
 
+/*
+|--------------------------------------------------------------------------
+| Actualizar username do utilizador
+|--------------------------------------------------------------------------
+*/
 $conn->beginTransaction();
 try {
     $updateQuery = "UPDATE users SET username = :username WHERE id_user = :id";

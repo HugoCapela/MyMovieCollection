@@ -25,6 +25,11 @@ if (!$id) {
     exit;
 }
 
+/*
+|--------------------------------------------------------------------------
+| Promover utilizador a administrador: role user -> role admin
+|--------------------------------------------------------------------------
+*/
 $conn->beginTransaction();
 try {
     $promoteQuery = "UPDATE users SET role = 'admin' WHERE id_user = :id AND role <> 'admin'";

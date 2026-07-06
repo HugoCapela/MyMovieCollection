@@ -33,6 +33,11 @@ if ($id == $_SESSION['id_user']) {
     exit;
 }
 
+/*
+|--------------------------------------------------------------------------
+| Despromover administrador a utilizador: role admin -> role user
+|--------------------------------------------------------------------------
+*/
 $conn->beginTransaction();
 try {
     $unpromoteQuery = "UPDATE users SET role = 'user' WHERE id_user = :id AND role <> 'user'";
