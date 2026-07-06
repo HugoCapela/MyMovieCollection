@@ -1,6 +1,6 @@
 # 🎞️ MyMovieCollection
 
-Criado e desenvolvido para a UFCD 5425 - Projeto de tecnologias e programação de sistemas de informação, realizada no âmbito do curso C-EFAV - J+D - D053 Programação WEB - 2026 SR-Aveiro-11732983, este website, criado com recurso às tecnologias e linguagens de programação aprendidas ao longo do curso como HTML, CSS, JavaScript, PHP e SQL, permite aos utilizadores criarem uma conta e criarem a sua lista de filmes pessoal.
+Criado e desenvolvido para a UFCD 5425 - Projeto de tecnologias e programação de sistemas de informação, realizada no âmbito do curso C-EFAV - J+D - D053 Programação WEB - 2026 SR-Aveiro-11732983, este website, criado com recurso às tecnologias e linguagens de programação aprendidas ao longo do curso como HTML, CSS, JavaScript, PHP e SQL, permite aos utilizadores criarem uma conta e criarem a sua lista de filmes pessoal. OS administradores têm uma página que funciona como back-office com várias opções para gerir a base de dados e o sistema.
 
 ---
 
@@ -15,8 +15,10 @@ Criado e desenvolvido para a UFCD 5425 - Projeto de tecnologias e programação 
 7. No fim da página clicar em `Import` e verificar que o código SQL foi todo executado correctamente
 8. Na janela lateral à esquerda (ou clicando em `Databases` no menu no topo), verificar que a base de dados `mymoviecollection` existe e clicando nela que tem as tabelas `movies`, `users` e `users_movies`
 9. De novo no XAMPP, clicar em `Admin` do serviço Apache na secção `Actions` para abrir no browser (em alternativa, aceder directamente a http://localhost/ no browser)
-10. [PASSO OPCIONAL: se houverem vários projetos/pastas na pasta `htdocs` do XAMPP, clicar na pasta MyMovieCollection para abrir este projeto]
-11. Navegar pelo website!
+    <br>9.1. [OPCIONAL]: se houverem vários projetos/pastas na pasta `htdocs` do XAMPP, clicar na pasta MyMovieCollection para abrir este projeto
+10. Navegar pelo website!
+
+Nota: Administrador pré-definido: `username: admin | password: admin`
 
 ---
 
