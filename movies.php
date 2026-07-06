@@ -17,7 +17,7 @@ if (isLoggedIn()) {
 
 /*
 |--------------------------------------------------------------------------
-| CALCULAR NÚMERO DE FILMES TOTAIS E OS ÍNDICES DAS PÁGINAS
+| Calcular número de filmes totais e os índices das páginas
 |--------------------------------------------------------------------------
 */
 try {

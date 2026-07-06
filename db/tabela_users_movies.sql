@@ -28,4 +28,3 @@ ALTER TABLE `users_movies`
 ALTER TABLE `users_movies`
   ADD CONSTRAINT `users_movies_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `users_movies_ibfk_2` FOREIGN KEY (`id_movie`) REFERENCES `movies` (`id_movie`) ON DELETE CASCADE ON UPDATE CASCADE;
-COMMIT;

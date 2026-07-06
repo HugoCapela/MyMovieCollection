@@ -7,11 +7,7 @@
         $username = trim($_POST['username']);
         $password = $_POST['password'];
 
-        $loginQuery = "
-        SELECT *
-        FROM users
-        WHERE username = :username
-        ";
+        $loginQuery = "SELECT * FROM users WHERE username = :username";
 
         $loginStmt = $conn->prepare($loginQuery);
         $loginStmt->execute([
@@ -23,14 +19,14 @@
 
         /*
         |--------------------------------------------------------------------------
-        | VERIFY PASSWORD
+        | Verificar password
         |--------------------------------------------------------------------------
         */
         if ($user && password_verify($password, $user['password_hash'])) {
 
             /*
             |--------------------------------------------------------------------------
-            | LOGIN SUCCESS
+            | Login com sucesso
             |--------------------------------------------------------------------------
             */
             $_SESSION['id_user'] = $user['id_user'];
@@ -42,14 +38,14 @@
             header('Location: index.php');
             exit;
         } else {
-            $error = 'Invalid credentials';
+            $error = 'Credenciais inválidas';
         }
     }
 ?>
 
 <div class="container py-5" style="max-width: 500px;">
 
-    <div class="card fixture-card">
+    <div class="card">
 
         <div class="card-body p-4">
 

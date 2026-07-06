@@ -4,10 +4,10 @@ requireLogin();
 $userId = getUserId();
 
 $collectionQuery = "SELECT m.title, col.id_users_movies AS id FROM movies m
-    INNER JOIN users_movies col ON m.id_movie = col.id_movie
-    INNER JOIN users u ON col.id_user = u.id_user
-    WHERE u.id_user = :id_user
-    ORDER BY m.title ASC";
+                    INNER JOIN users_movies col ON m.id_movie = col.id_movie
+                    INNER JOIN users u ON col.id_user = u.id_user
+                    WHERE u.id_user = :id_user
+                    ORDER BY m.title ASC";
 
 $collectionStmt = $conn->prepare($collectionQuery);
 $collectionStmt->execute([
