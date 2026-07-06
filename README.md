@@ -11,7 +11,7 @@ Criado e desenvolvido para a UFCD 5425 - Projeto de tecnologias e programação 
 3. Abrir o XAMPP e iniciar os serviços do Apache e MySQL clicando nos botões `Start` na secção `Actions`
 4. Ainda no XAMPP, clicar em `Admin` do serviço MySQL na secção `Actions` para abrir o PHPMyAdmin
 5. No PHPMyAdmin, clicar em `Import` e na secção `File to import:` clicar em `Browse`
-6. Ir à pasta `db` do projeto e escolher o script SQL com o nome `DatabaseInitializer.sql`
+6. Ir à pasta `db` do projeto e escolher o script SQL com o nome `database_initializer.sql`
 7. No fim da página clicar em `Import` e verificar que o código SQL foi todo executado correctamente
 8. Na janela lateral à esquerda (ou clicando em `Databases` no menu no topo), verificar que a base de dados `mymoviecollection` existe e clicando nela que tem as tabelas `movies`, `users` e `users_movies`
 9. De novo no XAMPP, clicar em `Admin` do serviço Apache na secção `Actions` para abrir no browser (em alternativa, aceder directamente a http://localhost/ no browser)
