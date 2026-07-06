@@ -19,15 +19,6 @@
                         Início
                     </a>
                 </li>
-
-                <?php if (isLoggedIn() && isAdmin()): ?>
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.php?p=admin/management_db">
-                            <i class="bi bi-gear-fill"></i>
-                            Gestão DB
-                        </a>
-                    </li>
-                <?php endif; ?>
                 
                 <li class="nav-item">
                     <a class="nav-link" href="index.php?p=movies">
@@ -35,13 +26,24 @@
                         Filmes
                     </a>
                 </li>
+
+                <?php if (isLoggedIn()): ?>
+                    <?php if (isAdmin()): ?>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.php?p=admin/management_db">
+                                <i class="bi bi-gear-fill"></i>
+                                Gestão DB
+                            </a>
+                        </li>
+                    <?php endif; ?>
                 
-                <li class="nav-item">
-                    <a class="nav-link" href="index.php?p=my_collection">
-                        <i class="bi bi-collection-fill"></i>
-                        Minha Coleção
-                    </a>
-                </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.php?p=my_collection">
+                            <i class="bi bi-collection-fill"></i>
+                            Minha Coleção
+                        </a>
+                    </li>
+                <?php endif; ?>
 
             </ul>
 
