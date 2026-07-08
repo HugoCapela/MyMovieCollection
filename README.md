@@ -1,6 +1,6 @@
 # 🎞️ MyMovieCollection
 
-Criado e desenvolvido para a UFCD 5425 - Projeto de tecnologias e programação de sistemas de informação, realizada no âmbito do curso C-EFAV - J+D - D053 Programação WEB - 2026 SR-Aveiro-11732983, este website, criado com recurso às tecnologias e linguagens de programação aprendidas ao longo do curso como HTML, CSS, JavaScript, PHP e SQL, permite aos utilizadores criarem uma conta e criarem a sua lista de filmes pessoal. OS administradores têm uma página que funciona como back-office com várias opções para gerir a base de dados e o sistema.
+Criado e desenvolvido para a UFCD 5425 - Projeto de tecnologias e programação de sistemas de informação, realizada no âmbito do curso Programação WEB (D053 2026) do Centro de Emprego e Formação Profissional de Aveiro, este website, criado com recurso às tecnologias e linguagens de programação aprendidas ao longo do curso como HTML, CSS, Bootstrap, JavaScript, PHP e SQL, permite aos utilizadores criarem uma conta e criarem a sua lista de filmes pessoal. Os administradores têm uma página que funciona como back-office com várias opções para gerir a base de dados e o sistema.
 
 ---
 
